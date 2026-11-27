@@ -7,6 +7,13 @@ const shopTabDescriptions = {
 const shopProducts = [
   //SINGLES ART ----------------------------------------------
   {
+    id: "goodgirlnatalie",
+    name: "Good Girl Natalie",
+    category: "art",
+    price: 9,
+    square: "GB6OEMYJMOAWY3XS6PNAZMMR"
+  },
+  {
     id: "diamondcutsorrow",
     name: "Diamond Cut Sorrow",
     category: "art",
