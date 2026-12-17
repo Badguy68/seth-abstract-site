@@ -1,4 +1,16 @@
 {
+"silentnight": {
+    "title": "Silent Night",
+    "description": "Turning a classic poetry based Christmas carol into something new.",
+    "shortDescription": "Turning a classic poetry based Christmas carol into something new.",
+    "links": {
+      "spotify": "https://open.spotify.com/track/4FReYIUy58wifSKQkSdzL8?si=18cd64085d19428a",
+      "apple": "https://music.apple.com/us/song/silent-night/6848634364",
+      "youtube": "https://youtu.be/nSYPmhb4EK4?list=OLAK5uy_nnMcu3WII4Dl7nST2WKJBWs2rTyVEsm1A",
+      "suno": "https://suno.com/@seth_makes_songs"
+    }
+  },
+
 "natalie": {
     "title": "Good Girl Natalie",
     "description": "Industrial screamo about the hands that hold you down in the darkness",

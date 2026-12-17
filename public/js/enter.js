@@ -5,7 +5,7 @@
 ========================================================= */
 
 // This must match the song keyword used in songs.json.
-const FEATURED_SONG = "natalie";
+const FEATURED_SONG = "silentnight";
 
 // Add a title between the backticks to show the presave section.
 // Leave it completely empty to hide the section and its spacing.

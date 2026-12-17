@@ -1,0 +1,393 @@
+/* Subscription page. Shared colors, fonts and buttons come from global.css. */
+.mail-page {
+  --mail-art-height: clamp(285px, 49vw, 460px);
+  --mail-panel: color-mix(in srgb, var(--color-bg), var(--color-surface) 38%);
+}
+
+.mail-inner {
+  width: min(100% - 2rem, 960px);
+  margin-inline: auto;
+}
+
+/* Mobile order is copy, envelope photo, then the signup button. */
+.mail-hero {
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+  background: linear-gradient(160deg, #261423, var(--color-bg));
+}
+
+.mail-hero-layout {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.mail-hero-support {
+  max-width: 46ch;
+  margin-top: 0.65rem;
+}
+
+.mail-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 38% 30%, var(--color-surface), #30192e 85%);
+}
+
+/* An envelope illustration fills the frame until the photo is added.
+   Use an opaque 4:3 WebP so the real photo covers the illustration. */
+.mail-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/mail/assets/envelope-flat-lay.webp") center / contain no-repeat;
+}
+
+.mail-hero-envelope {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1.55;
+  border-radius: 0.2rem;
+  background: #d3ab96;
+  box-shadow: 0 0.55rem 1.25rem #1b0d1ab0;
+  transform: rotate(-8deg);
+}
+
+.mail-hero-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e8cbb1;
+  clip-path: polygon(0 0, 100% 0, 50% 68%);
+}
+
+.mail-hero-envelope::after {
+  content: "";
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 48% 51% 47% 50%;
+  background: radial-gradient(circle at 35% 30%, #a65067, #6e2b45 72%);
+}
+
+.mail-hero-order .mail-actions {
+  margin-top: 0;
+}
+
+.mail-hero-copy h1 span {
+  display: block;
+}
+
+@media (max-width: 759px) {
+  .mail-hero-copy h1,
+  .mail-hero-copy .mail-kicker {
+    text-align: center;
+  }
+
+  .mail-hero-order .mail-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 760px) {
+  .mail-hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    gap: 1rem 2rem;
+    align-items: center;
+  }
+
+  .mail-hero-art {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .mail-hero-copy {
+    align-self: end;
+    container-type: inline-size;
+  }
+
+  .mail-page .mail-hero-copy h1 {
+    font-size: min(9.5cqi, 2.85rem);
+  }
+
+  .mail-hero-copy h1 span {
+    white-space: nowrap;
+  }
+
+  .mail-hero-order .mail-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mail-hero-order {
+    grid-column: 1;
+    align-self: start;
+  }
+}
+
+.mail-page h1 {
+  font-size: clamp(2.3rem, 5.2vw, 4.5rem);
+  line-height: 1;
+}
+
+.mail-page h2 {
+  font-size: clamp(1.95rem, 4vw, 3rem);
+  line-height: 1.12;
+}
+
+.mail-page h3 {
+  font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+}
+
+.mail-kicker {
+  margin-bottom: 0.9rem;
+  color: var(--color-accent-gold);
+  font: 700 0.8rem / 1.5 var(--font-header);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mail-lead {
+  max-width: 59ch;
+  margin-top: 0.9rem;
+  font-size: clamp(1rem, 2.2vw, 1.18rem);
+}
+
+.mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.mail-actions .button {
+  min-height: 46px;
+  max-width: 100%;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  line-height: 1.2;
+}
+
+.mail-actions .mail-price {
+  display: block;
+  margin-top: 0.3rem;
+  font: 700 0.86rem / 1.2 var(--font-header);
+}
+
+.mail-closing .mail-actions {
+  justify-content: center;
+}
+
+.mail-terms {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+}
+
+.mail-section,
+.mail-mission {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.mail-theme {
+  margin: 0.65rem 0 1.25rem;
+}
+
+.mail-contents {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.mail-carousel-title {
+  margin-bottom: 0.75rem;
+}
+
+.mail-carousel {
+  position: relative;
+  margin-bottom: 0.8rem;
+}
+
+/* Every slide occupies the same grid cell. Invisible slides still size the
+   shared row, so the tallest caption sets the height at every screen width. */
+.mail-carousel.is-ready .mail-gallery {
+  display: grid;
+}
+
+.mail-carousel.is-ready .mail-slide {
+  grid-area: 1 / 1;
+}
+
+.mail-slide {
+  display: grid;
+  grid-template-rows: var(--mail-art-height) 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background: var(--mail-panel);
+}
+
+.mail-carousel:not(.is-ready) .mail-slide + .mail-slide {
+  margin-top: 1rem;
+}
+
+.mail-slide[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+/* Every slide takes one transparent 4:3 image. Contain keeps the full
+   Photoshop composition visible, with dedicated room for the arrows. */
+.mail-slide-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(0.5rem, 2vw, 1rem) 3.5rem;
+  background: radial-gradient(ellipse at 42% 25%, var(--color-surface), #30192e 85%);
+}
+
+.mail-slide-art img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.mail-caption {
+  padding: clamp(0.95rem, 3vw, 1.4rem);
+}
+
+.mail-caption p,
+.mail-mission p + p {
+  margin-top: 0.55rem;
+}
+
+/* The control overlay is exactly as tall as the artwork row. */
+.mail-controls:not([hidden]) {
+  position: absolute;
+  inset: 1px 0.55rem auto;
+  height: var(--mail-art-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mail-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #cbadbf;
+  border-radius: 50%;
+  background: #2c152bf2;
+  color: var(--color-text);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.mail-arrow::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+
+.mail-arrow-prev::before { transform: translateX(2px) rotate(-135deg); }
+.mail-arrow-next::before { transform: translateX(-2px) rotate(45deg); }
+
+.mail-carousel-status {
+  min-height: 1.5em;
+  margin-top: 0.6rem;
+  color: var(--color-accent-gold);
+  font: 700 1.1rem / 1.5 var(--font-header);
+  text-align: center;
+}
+
+.mail-page button:focus-visible,
+.mail-dialog button:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+}
+
+.mail-mission {
+  background: var(--mail-panel);
+  border-block: 1px solid var(--color-border);
+}
+
+.mail-mission-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.mail-mission img {
+  width: 100%;
+  max-height: 420px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.7rem;
+}
+
+.mail-mission h2 + p {
+  margin-top: 0.9rem;
+}
+
+.mail-closing {
+  text-align: center;
+}
+
+.mail-closing > p {
+  max-width: 59ch;
+  margin: 0.85rem auto 0;
+}
+
+.mail-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 420px);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.mail-dialog::backdrop { background: #180e18c9; }
+.mail-dialog h2 { font-size: 1.9rem; }
+.mail-dialog p { margin: 0.75rem 0 1.15rem; }
+
+@media (max-width: 600px) {
+  .mail-mission-inner { grid-template-columns: 1fr; }
+  .mail-mission img { aspect-ratio: 16 / 9; }
+}
+
+/* Let buttons wrap as whole units when their labels need more room. */
+@media (max-width: 759px) {
+  .mail-actions .button {
+    flex: 1 0 auto;
+    font-size: clamp(1.2rem, 4.5vw, 1.35rem);
+  }
+
+  .mail-actions .button > span:first-child {
+    white-space: nowrap;
+  }
+
+  .mail-actions .mail-price {
+    font-size: 0.94rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .mail-actions .button:only-child {
+    min-width: min(13.5rem, 100%);
+  }
+}
