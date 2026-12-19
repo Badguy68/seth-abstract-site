@@ -46,6 +46,7 @@
 
   const dialog = document.querySelector(".mail-dialog");
   const checkoutOffer = dialog.querySelector("[data-mail-checkout-offer]");
+  const membershipNote = dialog.querySelector("#mail-membership-note");
   const giftNote = dialog.querySelector("#mail-gift-note");
   const checkoutStatus = dialog.querySelector("[data-mail-checkout-status]");
 
@@ -56,12 +57,9 @@
 
       dialog.dataset.mailPlan = mailPlan;
       checkoutOffer.textContent = isMembership ? "Monthly mail club" : "Three-month gift";
+      membershipNote.hidden = !isMembership;
       giftNote.hidden = isMembership;
-      if (isMembership) {
-        dialog.removeAttribute("aria-describedby");
-      } else {
-        dialog.setAttribute("aria-describedby", giftNote.id);
-      }
+      dialog.setAttribute("aria-describedby", isMembership ? membershipNote.id : giftNote.id);
       checkoutStatus.textContent = "";
       dialog.showModal();
     });
