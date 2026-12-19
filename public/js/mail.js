@@ -1,4 +1,17 @@
 (() => {
+  // Paste the four public checkout links copied from Square Dashboard.
+  // Each link should open the matching offer and shipping item.
+  const squareCheckout = {
+    membership: {
+      us: "https://square.link/u/jJwnYE9A", // Monthly subscription, U.S. shipping included
+      international: "https://square.link/u/nynbYxJO" // Monthly subscription, international shipping
+    },
+    gift: {
+      us: "https://square.link/u/8PlSpe03", // Three-month gift, U.S. shipping included
+      international: "https://square.link/u/tCUNIVmZ" // Three-month gift, international shipping
+    }
+  };
+
   const carousel = document.querySelector(".mail-carousel");
   const slides = [...carousel.querySelectorAll(".mail-slide")];
   const controls = carousel.querySelector(".mail-controls");
@@ -31,31 +44,41 @@
     });
   }
 
-  // Add the two verified Square links here when checkout is ready.
-  const checkout = {
-    membership: {
-      url: "",
-      message: "The monthly membership is $17.99, with U.S. shipping included."
-    },
-    gift: {
-      url: "",
-      message: "The three-issue gift is $49.99 paid once, with U.S. shipping included."
-    }
-  };
-
   const dialog = document.querySelector(".mail-dialog");
-  const message = dialog.querySelector("[data-mail-checkout-message]");
+  const checkoutOffer = dialog.querySelector("[data-mail-checkout-offer]");
+  const giftNote = dialog.querySelector("#mail-gift-note");
+  const checkoutStatus = dialog.querySelector("[data-mail-checkout-status]");
 
   document.querySelectorAll("[data-mail-plan]").forEach((button) => {
     button.addEventListener("click", () => {
-      const plan = checkout[button.dataset.mailPlan];
-      if (plan.url) {
-        window.location.assign(plan.url);
+      const { mailPlan } = button.dataset;
+      const isMembership = mailPlan === "membership";
+
+      dialog.dataset.mailPlan = mailPlan;
+      checkoutOffer.textContent = isMembership ? "Monthly mail club" : "Three-month gift";
+      giftNote.hidden = isMembership;
+      if (isMembership) {
+        dialog.removeAttribute("aria-describedby");
+      } else {
+        dialog.setAttribute("aria-describedby", giftNote.id);
+      }
+      checkoutStatus.textContent = "";
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelectorAll("[data-mail-destination]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const { mailDestination } = button.dataset;
+      const checkoutUrl = squareCheckout[dialog.dataset.mailPlan][mailDestination].trim();
+
+      if (!checkoutUrl) {
+        const destination = mailDestination === "us" ? "U.S." : "International";
+        checkoutStatus.textContent = `${destination} checkout is coming soon.`;
         return;
       }
 
-      message.textContent = plan.message;
-      dialog.showModal();
+      window.open(checkoutUrl, "_blank", "noopener");
     });
   });
 })();

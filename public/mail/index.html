@@ -55,10 +55,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <div class="mail-hero-order">
           <div class="mail-actions">
-            <button type="button" class="button button-mint" data-mail-plan="membership"><span>Join the mail club</span><span class="mail-price">$17.99 / month</span></button>
-            <button type="button" class="button button-gold" data-mail-plan="gift"><span>Gift 3 months</span><span class="mail-price">$49.99 one time</span></button>
+            <button type="button" class="button button-mint" data-mail-plan="membership" aria-haspopup="dialog"><span>Join the mail club</span><span class="mail-price">$17.99 / month</span></button>
+            <button type="button" class="button button-gold" data-mail-plan="gift" aria-haspopup="dialog"><span>Gift 3 months</span><span class="mail-price">$49.99 one time</span></button>
           </div>
-          <p class="mail-terms">U.S. shipping included. Membership renews monthly. Gifts are paid once.</p>
+          <p class="mail-terms">U.S. shipping included. International shipping added at checkout. Membership renews monthly. Gifts are paid once.</p>
         </div>
       </div>
     </section>
@@ -70,6 +70,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="mail-inner mail-section" aria-labelledby="mail-package">
       <h2 id="mail-package">What’s in the envelope</h2>
       <p class="mail-theme"><strong>Each month is based around one central theme</strong></p>
+      <!-- Update the month and theme for each edition. -->
+      <p class="mail-edition-badge">December’s theme: <strong>DEATH</strong></p>
       <p class="mail-contents">Two poems, five pieces of art, a letter, and something secret.</p>
 
       <h3 class="mail-carousel-title" id="mail-carousel-title">Take a closer look</h3>
@@ -145,7 +147,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <p>All prints will be mailed out on the 18th of each month.</p>
       <div class="mail-actions">
-        <button type="button" class="button button-blue" data-mail-plan="membership"><span>Sign up</span><span class="mail-price">$17.99 / month</span></button>
+        <button type="button" class="button button-blue" data-mail-plan="membership" aria-haspopup="dialog"><span>Sign up</span><span class="mail-price">$17.99 / month</span></button>
       </div>
     </section>
 
@@ -158,8 +160,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <p>I want more poets to have the experience of getting to share their art and make real money from it. I am constantly sent amazing poetry and I am so excited I now have another way to share it.</p>
           <p><strong>A portion of every purchase goes directly to that month’s poet.</strong> Your membership also supports my art and projects like these to continue.</p>
           <div class="mail-actions">
-            <button type="button" class="button button-red" data-mail-plan="membership"><span>Support the next poet</span><span class="mail-price">$17.99 / month</span></button>
-            <button type="button" class="button button-mint" data-mail-plan="gift"><span>Share a new poet’s work</span><span class="mail-price">$49.99 one time</span></button>
+            <button type="button" class="button button-red" data-mail-plan="membership" aria-haspopup="dialog"><span>Support the next poet</span><span class="mail-price">$17.99 / month</span></button>
+            <button type="button" class="button button-mint" data-mail-plan="gift" aria-haspopup="dialog"><span>Share a new poet’s work</span><span class="mail-price">$49.99 one time</span></button>
           </div>
         </div>
       </div>
@@ -169,17 +171,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <h2 id="mail-gift">Who would you send this to?</h2>
       <p>Think of the friend who sends you poems or the one who keeps saying they’d like to create something again. Send them three months of letters to enjoy and get inspired by.</p>
       <div class="mail-actions">
-        <button type="button" class="button button-gold" data-mail-plan="gift"><span>Gift 3 letters</span><span class="mail-price">$49.99 one time</span></button>
+        <button type="button" class="button button-gold" data-mail-plan="gift" aria-haspopup="dialog"><span>Gift 3 letters</span><span class="mail-price">$49.99 one time</span></button>
       </div>
-      <p class="mail-terms">U.S. shipping included. The gift ends after three editions.</p>
+      <p class="mail-terms">Enter their mailing address at checkout. The gift ends after three editions.</p>
     </section>
   </main>
 
   <dialog class="mail-dialog" aria-labelledby="mail-checkout-title">
-    <h2 id="mail-checkout-title">Orders open soon</h2>
-    <p data-mail-checkout-message></p>
+    <p class="mail-dialog-offer" data-mail-checkout-offer></p>
+    <h2 id="mail-checkout-title" tabindex="-1" autofocus>Where should we mail it?</h2>
+    <p class="mail-checkout-note" id="mail-gift-note" hidden>Use the recipient’s address at checkout.</p>
+    <div class="mail-destinations">
+      <button type="button" class="button button-mint" data-mail-destination="us">
+        <span>United States</span>
+        <span class="mail-destination-detail">Shipping included</span>
+      </button>
+      <button type="button" class="button button-gold" data-mail-destination="international">
+        <span>International</span>
+        <span class="mail-destination-detail">Shipping added at checkout</span>
+      </button>
+    </div>
+    <p class="mail-checkout-status" role="status" data-mail-checkout-status></p>
     <form method="dialog">
-      <button class="button button-mint">Back to the edition</button>
+      <button type="submit" class="mail-dialog-back">Back</button>
     </form>
   </dialog>
 
