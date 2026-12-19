@@ -15,16 +15,12 @@
 .mail-hero {
   padding-block: clamp(2rem, 6vw, 4.5rem);
   background: linear-gradient(160deg, #261423, var(--color-bg));
+  border-bottom: 1px solid var(--color-border);
 }
 
 .mail-hero-layout {
   display: grid;
   gap: 1.15rem;
-}
-
-.mail-hero-support {
-  max-width: 46ch;
-  margin-top: 0.65rem;
 }
 
 .mail-hero-art {
@@ -88,7 +84,11 @@
   }
 
   .mail-hero {
-    padding-bottom: 0.8rem;
+    padding-block: 1.5rem 1rem;
+  }
+
+  .mail-hero-layout {
+    gap: 0.85rem;
   }
 
   .mail-hero + .mail-section {
@@ -190,13 +190,15 @@
   padding-block: clamp(2.25rem, 5vw, 3.75rem);
 }
 
-.mail-theme {
-  margin: 0.65rem 0 0.4rem;
+.mail-package-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
 }
 
 .mail-edition-badge {
-  display: inline-block;
-  margin-bottom: 0.85rem;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
@@ -210,13 +212,16 @@
   letter-spacing: 0.04em;
 }
 
-.mail-contents {
-  margin-bottom: 1.75rem;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+.mail-current-theme {
+  width: fit-content;
+  margin: 0 auto 0.65rem;
+  text-align: center;
 }
 
-.mail-carousel-title {
-  margin-bottom: 0.75rem;
+.mail-contents {
+  max-width: 54ch;
+  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+  line-height: 1.45;
 }
 
 .mail-carousel {
@@ -272,7 +277,13 @@
 }
 
 .mail-caption {
-  padding: clamp(0.95rem, 3vw, 1.4rem);
+  padding: clamp(0.8rem, 2.5vw, 1.2rem);
+}
+
+.mail-caption p {
+  max-width: 58ch;
+  font-size: clamp(0.93rem, 1.65vw, 1rem);
+  line-height: 1.45;
 }
 
 .mail-caption p,
@@ -465,5 +476,11 @@
 @media (min-width: 760px) {
   .mail-actions .button:only-child {
     min-width: min(13.5rem, 100%);
+  }
+}
+
+@media (min-width: 760px) {
+  .mail-current-theme {
+    margin-left: 0;
   }
 }

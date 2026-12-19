@@ -41,9 +41,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="mail-hero" aria-labelledby="mail-title">
       <div class="mail-inner mail-hero-layout">
         <div class="mail-hero-copy">
-          <p class="mail-kicker">The Abstract Post · Poetry and art by mail</p>
+          <p class="mail-kicker">The Abstract Post</p>
           <h1 id="mail-title"><span>Unwrap Original Art</span><span>support new poets</span></h1>
-          <p class="mail-lead">Every month get inspired by a letter filled with poetry and art with a portion of the subscription supporting the featured poet.</p>
+          <p class="mail-lead">A monthly envelope of poetry and art to inspire your own. Part of each subscription goes to the featured poet.</p>
         </div>
 
         <!-- Add a 1600 × 1200 photo of the full issue at
@@ -59,14 +59,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
          the center 90%. Replace the files in /mail/assets/ or update src and alt
          together to point to a new edition folder. -->
     <section class="mail-inner mail-section" aria-labelledby="mail-package">
-      <h2 id="mail-package">What’s in the envelope</h2>
-      <p class="mail-theme"><strong>Each month is based around one central theme</strong></p>
-      <!-- Update the month and theme for each edition. -->
-      <p class="mail-edition-badge">January's theme: <strong>DEATH</strong></p>
-      <p class="mail-contents">Two poems, five pieces of art, a letter, and something secret.</p>
+      <header class="mail-package-heading">
+        <h2 id="mail-package">What’s in the envelope</h2>
+        <p class="mail-contents">Each month, one theme ties together two poems, five pieces of art, a letter, and something secret.</p>
+        <!-- Match this example theme to the artwork in the carousel. -->
+        <p class="mail-edition-badge">Example Theme: <strong>Sacred Loves</strong></p>
+      </header>
 
-      <h3 class="mail-carousel-title" id="mail-carousel-title">Take a closer look</h3>
-      <div class="mail-carousel" aria-labelledby="mail-carousel-title">
+      <div class="mail-carousel" role="region" aria-label="Explore the pieces in the envelope">
         <div class="mail-gallery">
           <article class="mail-slide">
             <div class="mail-slide-art">
@@ -74,7 +74,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
             <div class="mail-caption">
               <h3>Poetry from a new voice</h3>
-              <p>One original poem written by a community member. Featured with a matching digital collage made by me.</p>
+              <p>An original poem by someone in this community, with a digital collage I made for it.</p>
             </div>
           </article>
 
@@ -84,7 +84,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
             <div class="mail-caption">
               <h3>A classic poem revisited</h3>
-              <p>A classic poem or poetry section featured alongside a matching digital collage.</p>
+              <p>A classic poem or excerpt, paired with a digital collage.</p>
             </div>
           </article>
 
@@ -94,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
             <div class="mail-caption">
               <h3>A collectible bookmark</h3>
-              <p>A high quality full color bookmark to use while reading other poetry.</p>
+              <p>A full-color bookmark to keep your place in whatever you’re reading.</p>
             </div>
           </article>
 
@@ -104,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
             <div class="mail-caption">
               <h3>Two photographs</h3>
-              <p>Two unique images shot by me during my travels that capture the essence of the monthly theme.</p>
+              <p>Two photos from my travels, chosen to go with the month’s theme.</p>
             </div>
           </article>
 
@@ -114,7 +114,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
             <div class="mail-caption">
               <h3>A letter from my studio</h3>
-              <p>An examination of the months theme through my eyes and notes about the month's art.</p>
+              <p>My take on the month’s theme and notes on the art it inspired.</p>
             </div>
           </article>
 
@@ -124,7 +124,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
             <div class="mail-caption">
               <h3>The secret webpage</h3>
-              <p>Follow the QR code in your envelope to access a secret webpage showing BTS, music snippets, and more exclusive content.</p>
+              <p>Scan the QR code for music snippets and a look behind the scenes.</p>
             </div>
           </article>
         </div>
@@ -136,6 +136,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p class="mail-carousel-status" role="status" aria-atomic="true"></p>
       </div>
 
+      <!-- Update the month and theme for each edition. -->
+      <p class="mail-edition-badge mail-current-theme">January’s theme: <strong>DEATH</strong></p>
       <p>I mail each edition on the last day of the month.</p>
       <div class="mail-package-order">
         <div class="mail-actions">
