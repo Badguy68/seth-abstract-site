@@ -1,0 +1,27 @@
+/* Shared additions for the two Mail confirmations. The postcard page uses
+   the original thank-you.css on its own. */
+.mail-thanks .thank-you-section {
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+}
+
+.mail-thanks .thank-you-title {
+  font-size: clamp(3.75rem, 19vw, 8rem);
+}
+
+.mail-thanks-label {
+  color: var(--color-accent-gold);
+}
+
+.mail-thanks-details {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 34rem;
+  margin: 1.4rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.mail-thanks .button:focus-visible {
+  outline: 2px solid var(--color-accent-mint);
+  outline-offset: 4px;
+}
