@@ -11,7 +11,7 @@
   margin-inline: auto;
 }
 
-/* Mobile order is copy, envelope photo, then the signup button. */
+/* Mobile order is copy, then the envelope photo. */
 .mail-hero {
   padding-block: clamp(2rem, 6vw, 4.5rem);
   background: linear-gradient(160deg, #261423, var(--color-bg));
@@ -77,10 +77,6 @@
   background: radial-gradient(circle at 35% 30%, #a65067, #6e2b45 72%);
 }
 
-.mail-hero-order .mail-actions {
-  margin-top: 0;
-}
-
 .mail-hero-copy h1 span {
   display: block;
 }
@@ -91,9 +87,12 @@
     text-align: center;
   }
 
-  .mail-hero-order .mail-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  .mail-hero {
+    padding-bottom: 0.8rem;
+  }
+
+  .mail-hero + .mail-section {
+    padding-top: 1.15rem;
   }
 }
 
@@ -104,13 +103,7 @@
     align-items: center;
   }
 
-  .mail-hero-art {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-
   .mail-hero-copy {
-    align-self: end;
     container-type: inline-size;
   }
 
@@ -120,16 +113,6 @@
 
   .mail-hero-copy h1 span {
     white-space: nowrap;
-  }
-
-  .mail-hero-order .mail-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .mail-hero-order {
-    grid-column: 1;
-    align-self: start;
   }
 }
 
@@ -179,6 +162,18 @@
   display: block;
   margin-top: 0.3rem;
   font: 700 0.86rem / 1.2 var(--font-header);
+}
+
+.mail-package-order .mail-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 34rem;
+}
+
+@media (min-width: 760px) {
+  .mail-package-order .mail-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .mail-closing .mail-actions {

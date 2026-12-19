@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Seth Abstract - Shop</title>
+<link rel="icon" type="image/jpeg" href="/global_assets/web_icon.jpg">
+
+  <!-- ========================= TRACKING ========================= -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N8HF9STP');</script>
+
+  <!-- ========================= FONTS ========================= -->
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+  <!-- Adobe Fonts -->
+  <link rel="stylesheet" href="https://use.typekit.net/ugg8kvv.css">
+
+  <!-- ========================= STYLES ========================= -->
+  <!-- Global Design System -->
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/layout.css">
+
+  <!-- Page-Specific Styles -->
+  <link rel="stylesheet" href="../css/shop.css">
+
+</head>
+
+<body data-active-page="shop">
+
+  <!-- ========================= NAVIGATION ========================= -->
+  <div id="site-header"></div>
+
+  <!-- ========================= MAIN CONTENT ========================= -->
+  <main class="shop-page-main">
+
+  <!-- =========================
+       SHOP INTRO
+  ========================= -->
+  <section class="section shop-intro">
+    <div class="shop-intro-inner">
+      <p class="text-header">Art Print Shop</p>
+      <h1 class="shop-title">Collect physical pieces from the project</h1>
+      <p class="shop-tagline">
+        All cards feature original album artwork by Seth Abstract
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       LIMITED OFFER BANNER
+  ========================= -->
+  <section class="section shop-offer">
+    <div class="shop-offer-banner">
+      Each 5" × 7" card is printed on premium cardstock and features a poem excerpt on the back. Orders ship weekly for a small flat rate, no matter how many you choose.
+    </div>
+  </section>
+
+  <!-- =========================
+       CATEGORY TABS
+  ========================= -->
+  <section class="section shop-tabs-section">
+    <div class="shop-tabs">
+       <button id="tab-all" class="shop-tab all is-active" type="button">All</button>
+      <button id="tab-art" class="shop-tab art" type="button">Singles</button>
+      <button id="tab-album" class="shop-tab album" type="button">Album</button>
+    </div>
+
+    <div class="shop-tab-description" id="shop-tab-description">
+      Postcards based on the songs and visual world of the album, plus a bundle option for collectors.
+    </div>
+  </section>
+
+  <!-- =========================
+       PRODUCT GRID
+  ========================= -->
+  <section class="section shop-products">
+    <div class="shop-grid" id="shop-grid">
+
+      //Dynamically entered products here
+    </div>
+  </section>
+
+  <!-- =========================
+       STICKY CART BAR
+  ========================= -->
+  <div class="shop-cart-bar">
+    <div class="shop-cart-summary">
+      <div id="shop-cart-count" class="shop-cart-count">0 items</div>
+      <div id="shop-cart-discount" class="shop-cart-discount">Discount: $0.00</div>
+      <div id="shop-cart-total"class="shop-cart-total">Total: $0.00</div>
+    </div>
+
+    <button id="shop-cart-open-checkout" class="shop-cart-checkout button button-mint" type="button">
+      Review Order
+    </button>
+  </div>
+
+  <!-- =========================
+       IMAGE MODAL
+  ========================= -->
+  <div id="shop-modal" class="shop-modal" aria-hidden="true">
+  <div class="shop-modal-backdrop"></div>
+
+  <div class="shop-modal-content">
+    <div class="shop-modal-card-wrap">
+      <img id="shop-modal-image" class="shop-modal-image" src="" alt="">
+    </div>
+
+    <p id="shop-modal-hint" class="shop-modal-hint">
+      Tap the card to view the other side
+    </p>
+
+    <button id="shop-modal-close" class="button button-red shop-modal-close" type="button">
+      Close
+    </button>
+  </div>
+</div>
+
+
+<!-- =========================
+     CHECKOUT OVERLAY
+========================= -->
+<div id="shop-checkout-overlay" class="shop-checkout-overlay" aria-hidden="true">
+  <div class="shop-checkout-backdrop"></div>
+
+  <div class="shop-checkout-panel">
+    <div class="shop-checkout-header">
+      <h2 class="shop-checkout-title">Checkout</h2>
+      <button id="shop-checkout-close" class="button button-red shop-checkout-close" type="button">
+        Back
+      </button>
+    </div>
+
+    <div class="shop-checkout-email-section">
+      <label class="shop-field-label" for="shop-checkout-email">Email</label>
+      <input
+        id="shop-checkout-email"
+        class="shop-field-input"
+        type="email"
+        placeholder="you@example.com"
+      >
+
+      <label class="shop-checkbox-row">
+        <input id="shop-checkout-optin" type="checkbox" checked>
+        <span>Keep me updated about new music and occasional major updates</span>
+      </label>
+    </div>
+
+    <div class="shop-checkout-items-section">
+      <h3 class="shop-checkout-subtitle">Your Selection</h3>
+      <div id="shop-checkout-items" class="shop-checkout-items"></div>
+    </div>
+
+    <div class="shop-checkout-totals">
+      <div class="shop-checkout-line">
+        <span>Items</span>
+        <span id="shop-checkout-item-count">0</span>
+      </div>
+
+      <div class="shop-checkout-line">
+        <span id="shop-checkout-discount-text">Discount</span>
+        <span id="shop-checkout-discount">$0.00</span>
+      </div>
+
+      <div class="shop-checkout-line shop-checkout-line-total">
+        <span>Total <em>(shipping not included)</em></span>
+        <span id="shop-checkout-total">$0.00</span>
+      </div>
+    </div>
+
+    <div class="shop-checkout-actions">
+      <button id="shop-checkout-submit" class="button button-gold" type="button">
+        Checkout
+      </button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+  <!-- ========================= FOOTER ========================= -->
+  <div id="site-footer"></div>
+
+  <!-- ========================= SCRIPTS ========================= -->
+   <script src="/js/includes.js"></script>
+  <script src="../js/global.js"></script>
+  <script src="./shopproducts.js"></script>
+  <script src="../js/shop.js"></script>
+
+</body>
+</html>
+

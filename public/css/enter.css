@@ -1069,3 +1069,66 @@ body.enter-page {
 }
 
 }
+
+/* ========================= ABSTRACT POST PROMO ========================= */
+
+.enter-mail-promo {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: linear-gradient(140deg, #552f48, #3e233a);
+}
+
+.enter-mail-promo-title {
+  margin: 0 0 0.35rem;
+  color: var(--color-text);
+  font-size: clamp(1.4rem, 4.7vw, 2.15rem);
+  line-height: 1.05;
+}
+
+.enter-mail-promo-copy p {
+  max-width: 42ch;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.enter-mail-promo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.55rem;
+}
+
+.enter-mail-promo .button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.enter-mail-promo .button:focus-visible {
+  outline: 2px solid var(--color-accent-mint);
+  outline-offset: 3px;
+}
+
+.enter-mail-promo {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.enter-mail-promo .enter-mail-promo-title {
+  font-size: 1.4rem;
+}
+
+.enter-mail-promo .enter-mail-promo-details {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.5rem;
+}
