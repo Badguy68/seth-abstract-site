@@ -32,6 +32,57 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- Page-Specific Styles -->
   <link rel="stylesheet" href="/css/mail.css">
+  <style>
+    .mail-hero-visual .mail-hero-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 0.75rem;
+    }
+
+    .mail-hero-actions .button {
+      padding-block: 0.375rem;
+    }
+
+    .mail-hero-actions .mail-price {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 759px) {
+      .mail-hero-visual .mail-hero-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Fit both buttons beneath the image on shorter phone screens. */
+    @media (max-width: 759px) and (max-height: 680px) {
+      .mail-hero {
+        padding-block-start: 1rem;
+      }
+
+      .mail-page .mail-hero-copy h1 {
+        font-size: clamp(1.85rem, 8.4vw, 2.3rem);
+      }
+
+      .mail-hero-visual .mail-hero-art {
+        max-height: 42svh;
+      }
+
+      .mail-hero-visual .mail-hero-actions {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .mail-hero-visual .mail-hero-actions .button {
+        padding-inline: 0.5rem;
+        font-size: 1.06rem;
+      }
+
+      .mail-hero-visual .mail-hero-actions .mail-price {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
 
 </head>
 <body data-active-page="shop">
@@ -46,10 +97,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <p class="mail-lead">A monthly envelope of poetry and art. Part of each subscription goes to the featured poet.</p>
         </div>
 
-        <!-- Add a 1600 × 1200 photo of the full issue at
-             public/mail/assets/envelope-flat-lay.webp. See mail.css. -->
-        <div class="mail-hero-art" role="img" aria-label="The Abstract Post envelope">
-          <div class="mail-hero-envelope" aria-hidden="true"></div>
+        <div class="mail-hero-visual">
+          <!-- Add a 1600 × 1200 photo of the full issue at
+               public/mail/assets/envelope-flat-lay.webp. See mail.css. -->
+          <div class="mail-hero-art" role="img" aria-label="The Abstract Post envelope">
+            <div class="mail-hero-envelope" aria-hidden="true"></div>
+          </div>
+          <div class="mail-actions mail-hero-actions" data-mail-cta-position="hero">
+            <button type="button" class="button button-mint" data-mail-plan="membership" aria-haspopup="dialog">
+              <span>Join the mail club</span>
+              <span class="mail-price">$17.99 / month</span>
+            </button>
+            <button type="button" class="button button-gold" data-mail-plan="gift" aria-haspopup="dialog">
+              <span>Gift 3 months</span>
+              <span class="mail-price">$49.99 one time</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -140,7 +203,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="mail-edition-badge mail-current-theme">January’s theme: <strong>DEATH AND REBIRTH</strong></p>
       <p>You will receive your letters in the first week of every month.</p>
       <div class="mail-package-order">
-        <div class="mail-actions">
+        <div class="mail-actions" data-mail-cta-position="contents">
           <button type="button" class="button button-mint" data-mail-plan="membership" aria-haspopup="dialog"><span>Join the mail club</span><span class="mail-price">$17.99 / month</span></button>
           <button type="button" class="button button-gold" data-mail-plan="gift" aria-haspopup="dialog"><span>Gift 3 months</span><span class="mail-price">$49.99 one time</span></button>
         </div>
@@ -156,7 +219,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <h2 id="mail-mission-title">Help a poet get published and paid for the first time.</h2>
           <p>I want more poets to have the experience of getting to share their art with the world. I am constantly sent amazing poetry and I am so excited I now have another way to share it.</p>
           <p><strong>A portion of every purchase goes directly to that month’s poet.</strong> Your membership also supports my art and projects like these to continue.</p>
-          <div class="mail-actions">
+          <div class="mail-actions" data-mail-cta-position="mission">
             <button type="button" class="button button-red" data-mail-plan="membership" aria-haspopup="dialog"><span>Support the next poet</span><span class="mail-price">$17.99 / month</span></button>
             <button type="button" class="button button-mint" data-mail-plan="gift" aria-haspopup="dialog"><span>Gift a new poet’s work</span><span class="mail-price">$49.99 one time</span></button>
           </div>
@@ -167,7 +230,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <section class="mail-section mail-inner mail-closing" aria-labelledby="mail-gift">
       <h2 id="mail-gift">Who would you send this to?</h2>
       <p>Think of the friend who sends you poems or the one who keeps saying they’d like to create something again. Send them three months of letters to enjoy and get inspired by.</p>
-      <div class="mail-actions">
+      <div class="mail-actions" data-mail-cta-position="gift_section">
         <button type="button" class="button button-gold" data-mail-plan="gift" aria-haspopup="dialog"><span>Gift 3 letters</span><span class="mail-price">$49.99 one time</span></button>
       </div>
       <p class="mail-terms">Enter their mailing address at checkout. The gift ends after three editions.</p>
@@ -199,5 +262,68 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script src="/js/includes.js"></script>
   <script src="/js/global.js"></script>
   <script src="/js/mail.js"></script>
+  <script>
+    (() => {
+      // Reuse the Google tag already configured in the site's container.
+      // No new config call is needed. GA4 collects page views and engagement time.
+      const measurementId = "G-NB7LTYMNQJ";
+      const dataLayer = window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      function track(name, parameters = {}) {
+        gtag("event", name, { ...parameters, send_to: measurementId });
+      }
+
+      let selectedOffer = {};
+
+      // Capture the tap before mail.js opens the shipping dialog or the Square tab.
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        const { mailPlan, mailDestination, mailStep } = button.dataset;
+        if (mailPlan) {
+          selectedOffer = {
+            mail_offer: mailPlan,
+            cta_position: button.closest("[data-mail-cta-position]")?.dataset.mailCtaPosition || "other"
+          };
+          track("mail_cta_click", selectedOffer);
+        } else if (mailDestination) {
+          track("mail_checkout_click", { ...selectedOffer, shipping_region: mailDestination });
+        } else if (mailStep) {
+          track("mail_carousel_click", { carousel_direction: mailStep === "1" ? "next" : "previous" });
+        } else if (button.matches(".mail-dialog-back")) {
+          track("mail_checkout_back", selectedOffer);
+        }
+      }, { capture: true });
+
+      const scrollMilestones = [25, 50, 75, 90];
+      let pendingScrollCheck = false;
+
+      function checkScroll() {
+        pendingScrollCheck = false;
+        const { scrollTop, scrollHeight, clientHeight } = document.scrollingElement;
+        const scrollableHeight = scrollHeight - clientHeight;
+        if (scrollableHeight <= 0) return;
+
+        const depth = 100 * scrollTop / scrollableHeight;
+        while (scrollMilestones.length && depth >= scrollMilestones[0]) {
+          track(`mail_scroll_${scrollMilestones.shift()}`);
+        }
+        if (!scrollMilestones.length) window.removeEventListener("scroll", onScroll);
+      }
+
+      function onScroll() {
+        if (pendingScrollCheck) return;
+        pendingScrollCheck = true;
+        window.requestAnimationFrame(checkScroll);
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+  </script>
 </body>
 </html>
