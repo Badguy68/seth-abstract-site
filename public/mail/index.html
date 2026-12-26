@@ -4,105 +4,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="referrer" content="strict-origin">
   <title>The Abstract Post | Poetry and Art by Mail</title>
   <meta name="description" content="A monthly envelope of poetry and exclusive art. Each subscription helps a new poet get published and paid.">
-<link rel="icon" type="image/jpeg" href="/global_assets/web_icon.jpg">
+  <link rel="icon" type="image/jpeg" href="/global_assets/web_icon.jpg">
 
-  <!-- ========================= TRACKING ========================= -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N8HF9STP');</script>
-  
-  <!-- ========================= FONTS ========================= -->
-  <!-- Google Fonts -->
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-
-  <!-- Adobe Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://use.typekit.net/ugg8kvv.css">
-
-  <!-- ========================= STYLES ========================= -->
-  <!-- Global Design System -->
   <link rel="stylesheet" href="/css/global.css">
   <link rel="stylesheet" href="/css/layout.css">
-
-  <!-- Page-Specific Styles -->
   <link rel="stylesheet" href="/css/mail.css">
-  <style>
-    .mail-hero-visual .mail-hero-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 0.75rem;
-    }
-
-    .mail-hero-actions .button {
-      padding-block: 0.375rem;
-    }
-
-    .mail-hero-actions .mail-price {
-      white-space: nowrap;
-    }
-
-    @media (max-width: 759px) {
-      .mail-hero-visual .mail-hero-actions {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    /* Fit both buttons beneath the image on shorter phone screens. */
-    @media (max-width: 759px) and (max-height: 680px) {
-      .mail-hero {
-        padding-block-start: 1rem;
-      }
-
-      .mail-page .mail-hero-copy h1 {
-        font-size: clamp(1.85rem, 8.4vw, 2.3rem);
-      }
-
-      .mail-hero-visual .mail-hero-art {
-        max-height: 42svh;
-      }
-
-      .mail-hero-visual .mail-hero-actions {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        gap: 0.5rem;
-        margin-top: 0.5rem;
-      }
-
-      .mail-hero-visual .mail-hero-actions .button {
-        padding-inline: 0.5rem;
-        font-size: 1.06rem;
-      }
-
-      .mail-hero-visual .mail-hero-actions .mail-price {
-        font-size: 0.82rem;
-      }
-    }
-  </style>
-
 </head>
-<body data-active-page="shop">
+<body data-active-page="shop" class="mail-product">
   <div id="site-header"></div>
-
-  <main class="mail-page">
-    <section class="mail-hero" aria-labelledby="mail-title">
+  <main class="mail-page" data-page-version="product_first_v1">
+    <section class="mail-hero" aria-labelledby="mail-title" data-section="hero">
       <div class="mail-inner mail-hero-layout">
         <div class="mail-hero-copy">
           <p class="mail-kicker">The Abstract Post</p>
-          <h1 id="mail-title"><span>Unwrap Original Art</span><span>support new poets</span></h1>
-          <p class="mail-lead">A monthly envelope of poetry and art. Part of each subscription goes to the featured poet.</p>
+          <h1 id="mail-title">Something beautiful in your mailbox.</h1>
+          <p class="mail-lead">Every month, I send you a collection of poetry, original artwork, photographs and a letter from my studio.</p>
         </div>
-
-        <div class="mail-hero-visual">
-          <!-- Add a 1600 × 1200 photo of the full issue at
-               public/mail/assets/envelope-flat-lay.webp. See mail.css. -->
-          <div class="mail-hero-art" role="img" aria-label="The Abstract Post envelope">
-            <div class="mail-hero-envelope" aria-hidden="true"></div>
-          </div>
+        <img class="mail-hero-image" src="/mail/assets/envelope-flat-lay.webp" width="1600" height="1200" alt="The Abstract Post envelope" loading="eager" fetchpriority="high">
+        <div class="mail-buy">
+          <p class="mail-counts">2 poems · 5 pieces of art · 1 letter · A secret surprise</p>
           <div class="mail-actions mail-hero-actions" data-mail-cta-position="hero">
             <button type="button" class="button button-mint" data-mail-plan="membership" aria-haspopup="dialog">
               <span>Join the mail club</span>
@@ -113,27 +41,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <span class="mail-price">$49.99 one time</span>
             </button>
           </div>
+          <p class="mail-terms">U.S. shipping included. Each purchase pays a poet.</p>
         </div>
       </div>
     </section>
 
-    <!-- MONTHLY UPDATE: edit the theme, then update the six slides below.
-         Export one transparent 1600 × 1200 PNG per slide. Keep key art inside
-         the center 90%. Replace the files in /mail/assets/ or update src and alt
-         together to point to a new edition folder. -->
-    <section class="mail-inner mail-section" aria-labelledby="mail-package">
+    <!-- Example only: keep the six transparent 4:3 compositions, sources, alt and captions together. -->
+    <section class="mail-inner mail-section" aria-labelledby="mail-package" data-section="contents">
       <header class="mail-package-heading">
         <h2 id="mail-package">What’s in the envelope</h2>
-        <p class="mail-contents">Each month, one theme ties together 2 poems, 5 pieces of art, 1 letter, and a secret bonus.</p>
-        <!-- Match this example theme to the artwork in the carousel. -->
-        <p class="mail-edition-badge">Example Theme: <strong>Sacred Loves</strong></p>
+        <p class="mail-edition-badge">Example edition: <strong>Sacred Loves</strong></p>
       </header>
 
       <div class="mail-carousel" role="region" aria-label="Explore the pieces in the envelope">
         <div class="mail-gallery">
-          <article class="mail-slide">
+          <article class="mail-slide" data-item="community_poem">
             <div class="mail-slide-art">
-              <img src="/mail/assets/community-poem.png" width="1600" height="1200" alt="Layout sample for the community poem and collage">
+              <img src="/mail/assets/community-poem.png" width="1600" height="1200" alt="Layout sample for the community poem and collage" loading="lazy"
+                   srcset="/mail/assets/community-poem-480.png 480w, /mail/assets/community-poem.png 1600w"
+                   sizes="(max-width: 820px) calc(100vw - 130px), 680px">
             </div>
             <div class="mail-caption">
               <h3>Poetry from a new voice</h3>
@@ -141,7 +67,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </article>
 
-          <article class="mail-slide">
+          <article class="mail-slide" data-item="classic_poem">
             <div class="mail-slide-art">
               <img src="/mail/assets/classic-poem.png" width="1600" height="1200" alt="Layout sample for the classic poem and collage" loading="lazy">
             </div>
@@ -151,7 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </article>
 
-          <article class="mail-slide">
+          <article class="mail-slide" data-item="bookmark">
             <div class="mail-slide-art">
               <img src="/mail/assets/bookmark.png" width="1600" height="1200" alt="Layout sample for the collectible bookmark" loading="lazy">
             </div>
@@ -161,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </article>
 
-          <article class="mail-slide">
+          <article class="mail-slide" data-item="photographs">
             <div class="mail-slide-art">
               <img src="/mail/assets/photographs.png" width="1600" height="1200" alt="Layout sample with both photographs" loading="lazy">
             </div>
@@ -171,7 +97,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </article>
 
-          <article class="mail-slide">
+          <article class="mail-slide" data-item="studio_letter">
             <div class="mail-slide-art">
               <img src="/mail/assets/studio-letter.png" width="1600" height="1200" alt="Layout sample for the studio letter" loading="lazy">
             </div>
@@ -181,7 +107,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
           </article>
 
-          <article class="mail-slide">
+          <article class="mail-slide" data-item="secret_page">
             <div class="mail-slide-art">
               <img src="/mail/assets/secret-page.png" width="1600" height="1200" alt="Layout sample for the secret page" loading="lazy">
             </div>
@@ -198,20 +124,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <p class="mail-carousel-status" role="status" aria-atomic="true"></p>
       </div>
+    </section>
 
-      <!-- Update the month and theme for each edition. -->
-      <p class="mail-edition-badge mail-current-theme">January’s theme: <strong>DEATH AND REBIRTH</strong></p>
+    <!-- MONTHLY UPDATE: change edition key, month and title here. -->
+    <section class="mail-inner mail-upcoming" data-section="upcoming" data-edition="january_death_rebirth" aria-labelledby="mail-next">
+      <p class="mail-kicker">Coming in January</p>
+      <h2 id="mail-next">DEATH &amp; REBIRTH</h2>
+      <p>An envelope about endings, beginnings, and all the strange things that happen somewhere in between.</p>
       <p>You will receive your letters in the first week of every month.</p>
       <div class="mail-package-order">
         <div class="mail-actions" data-mail-cta-position="contents">
           <button type="button" class="button button-mint" data-mail-plan="membership" aria-haspopup="dialog"><span>Join the mail club</span><span class="mail-price">$17.99 / month</span></button>
           <button type="button" class="button button-gold" data-mail-plan="gift" aria-haspopup="dialog"><span>Gift 3 months</span><span class="mail-price">$49.99 one time</span></button>
         </div>
-        <p class="mail-terms">U.S. shipping included. International shipping added at checkout. Membership renews monthly. Gifts are a one time purchase.</p>
       </div>
     </section>
 
-    <section class="mail-mission" aria-labelledby="mail-mission-title">
+    <section class="mail-mission" aria-labelledby="mail-mission-title" data-section="mission">
       <div class="mail-inner mail-mission-inner">
         <img src="../media/assets/media_banner_educator.jpg" alt="Sample Seth Abstract collage" loading="lazy">
         <div>
@@ -227,7 +156,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </section>
 
-    <section class="mail-section mail-inner mail-closing" aria-labelledby="mail-gift">
+    <section class="mail-section mail-inner mail-closing" aria-labelledby="mail-gift" data-section="gifting">
       <h2 id="mail-gift">Who would you send this to?</h2>
       <p>Think of the friend who sends you poems or the one who keeps saying they’d like to create something again. Send them three months of letters to enjoy and get inspired by.</p>
       <div class="mail-actions" data-mail-cta-position="gift_section">
@@ -262,68 +191,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script src="/js/includes.js"></script>
   <script src="/js/global.js"></script>
   <script src="/js/mail.js"></script>
-  <script>
-    (() => {
-      // Reuse the Google tag already configured in the site's container.
-      // No new config call is needed. GA4 collects page views and engagement time.
-      const measurementId = "G-NB7LTYMNQJ";
-      const dataLayer = window.dataLayer = window.dataLayer || [];
-
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-
-      function track(name, parameters = {}) {
-        gtag("event", name, { ...parameters, send_to: measurementId });
-      }
-
-      let selectedOffer = {};
-
-      // Capture the tap before mail.js opens the shipping dialog or the Square tab.
-      document.addEventListener("click", (event) => {
-        const button = event.target.closest("button");
-        if (!button) return;
-
-        const { mailPlan, mailDestination, mailStep } = button.dataset;
-        if (mailPlan) {
-          selectedOffer = {
-            mail_offer: mailPlan,
-            cta_position: button.closest("[data-mail-cta-position]")?.dataset.mailCtaPosition || "other"
-          };
-          track("mail_cta_click", selectedOffer);
-        } else if (mailDestination) {
-          track("mail_checkout_click", { ...selectedOffer, shipping_region: mailDestination });
-        } else if (mailStep) {
-          track("mail_carousel_click", { carousel_direction: mailStep === "1" ? "next" : "previous" });
-        } else if (button.matches(".mail-dialog-back")) {
-          track("mail_checkout_back", selectedOffer);
-        }
-      }, { capture: true });
-
-      const scrollMilestones = [25, 50, 75, 90];
-      let pendingScrollCheck = false;
-
-      function checkScroll() {
-        pendingScrollCheck = false;
-        const { scrollTop, scrollHeight, clientHeight } = document.scrollingElement;
-        const scrollableHeight = scrollHeight - clientHeight;
-        if (scrollableHeight <= 0) return;
-
-        const depth = 100 * scrollTop / scrollableHeight;
-        while (scrollMilestones.length && depth >= scrollMilestones[0]) {
-          track(`mail_scroll_${scrollMilestones.shift()}`);
-        }
-        if (!scrollMilestones.length) window.removeEventListener("scroll", onScroll);
-      }
-
-      function onScroll() {
-        if (pendingScrollCheck) return;
-        pendingScrollCheck = true;
-        window.requestAnimationFrame(checkScroll);
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-    })();
-  </script>
+  <script defer src="/js/analytics.js"></script>
 </body>
 </html>
