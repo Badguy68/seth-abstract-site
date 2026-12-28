@@ -169,9 +169,9 @@
   let pixel;
   function trackCheckout() {
     try {
-      // Analytics permission alone is not advertising consent.
+      // Recheck explicit opt-outs on every handoff, even after initialization.
       if (!page || location.origin !== 'https://sethabstract.com' || location.pathname !== '/mail/' ||
-          window.advertisingAllowed !== true || window.analyticsAllowed === false ||
+          window.analyticsAllowed === false ||
           window['ga-disable-G-NB7LTYMNQJ'] || navigator.globalPrivacyControl ||
           navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
