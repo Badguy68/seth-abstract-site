@@ -161,6 +161,42 @@
         track('mail_square_handoff', offer);
         if (failed) track('mail_checkout_error', { ...offer, error_stage: 'open' });
       }
+      // A thrown open propagates past this point; a null return still counts.
+      trackCheckout();
     });
   });
+
+  let pixel;
+  function trackCheckout() {
+    try {
+      // Analytics permission alone is not advertising consent.
+      if (!page || location.origin !== 'https://sethabstract.com' || location.pathname !== '/mail/' ||
+          window.advertisingAllowed !== true || window.analyticsAllowed === false ||
+          window['ga-disable-G-NB7LTYMNQJ'] || navigator.globalPrivacyControl ||
+          navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+
+      const id = '4655535841384040';
+      if (!pixel) {
+        // Don't take over an unknown installation or initialize it twice.
+        if (window.fbq || window._fbq) return;
+        pixel = function () {
+          if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+          else pixel.queue.push(arguments);
+        };
+        pixel.push = pixel;
+        pixel.loaded = true;
+        pixel.version = '2.0';
+        pixel.queue = [];
+        window.fbq = window._fbq = pixel;
+        pixel('set', 'autoConfig', false, id);
+        pixel('init', id);
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.append(script);
+      }
+      pixel('trackSingle', id, 'InitiateCheckout');
+    } catch { /* Optional advertising must never interrupt checkout. */ }
+  }
 })();
