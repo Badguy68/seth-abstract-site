@@ -23,19 +23,30 @@
 
   function start({ path, mode = 'page', metadata = {} }) {
     const mock = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && Array.isArray(window.analyticsMock);
+    let blocked = false;
     function permitted() {
-      return (mock || location.origin === origin) && location.pathname === path &&
-        !window['ga-disable-' + id] && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' &&
-        window.analyticsAllowed !== false;
+      return !blocked && (mock || location.origin === origin) && location.pathname === path &&
+        !window['ga-disable-' + id] && !navigator.globalPrivacyControl &&
+        navigator.doNotTrack !== '1' && window.doNotTrack !== '1' && window.analyticsAllowed !== false;
     }
     if (started || !permitted() || !['page', 'detailed'].includes(mode)) return;
-    if (!mock && (window.gtag || window.google_tag_manager || window.dataLayer)) return;
     started = true;
-    const queue = mock ? window.analyticsMock : (window.dataLayer = []);
+    if (!mock) {
+      window.dataLayer ??= [];
+      if (!Array.isArray(window.dataLayer)) return;
+      window.gtag ??= function gtag() { window.dataLayer.push(arguments); };
+      if (typeof window.gtag !== 'function') return;
+    }
+    const queue = mock ? window.analyticsMock : window.dataLayer;
+    const configs = queue.filter(entry => entry?.[0] === 'config' && entry[1] === id);
+    const viewed = queue.some(entry => entry?.[0] === 'event' && entry[1] === 'page_view' &&
+      (!entry[2]?.send_to || entry[2].send_to === id));
     function command() {
       try {
-        if (permitted()) queue.push(arguments);
-      } catch { /* Measurement must not interrupt page actions. */ }
+        if (!permitted()) return;
+        if (mock) queue.push(arguments);
+        else window.gtag(...arguments);
+      } catch { blocked = true; }
     }
     const context = {
       page_location: origin + path, page_referrer: '',
@@ -50,17 +61,22 @@
         }
       } catch { /* Omit malformed referrers. */ }
     }
+    // Leave analytics storage to the tag and any existing consent policy.
     command('consent', 'default', {
-      analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
     });
     command('set', 'ads_data_redaction', true);
-    command('js', new Date());
-    command('config', id, {
-      ...context, send_page_view: false, allow_google_signals: false,
-      allow_ad_personalization_signals: false, allow_enhanced_conversions: false
-    });
-    command('event', 'page_view', { ...context, send_to: id });
-    if (!mock && permitted()) {
+    if (!queue.some(entry => entry?.[0] === 'js')) command('js', new Date());
+    const privacy = {
+      allow_google_signals: false, allow_ad_personalization_signals: false, allow_enhanced_conversions: false
+    };
+    if (configs.length) command('set', privacy);
+    else command('config', id, { ...context, ...privacy, send_page_view: false });
+    // A previous config without send_page_view:false already requests a view.
+    if (!viewed && configs.every(entry => entry[2]?.send_page_view === false)) {
+      command('event', 'page_view', { ...context, send_to: id });
+    }
+    if (!mock && permitted() && !document.querySelector('script[src^="https://www.googletagmanager.com/gtag/js"]')) {
       const tag = document.createElement('script');
       tag.async = true;
       tag.referrerPolicy = 'no-referrer';

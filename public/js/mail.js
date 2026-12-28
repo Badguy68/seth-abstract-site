@@ -24,6 +24,8 @@
   let dismissed = false;
 
   if (page) {
+    if (page.dataset.mailReady) return;
+    page.dataset.mailReady = 'true';
     dialog.querySelector('form').addEventListener('submit', () => {
       dismissed = true;
       track('mail_checkout_back', offer);
@@ -32,23 +34,24 @@
       if (!dismissed) track('mail_dialog_close', offer);
     });
 
-    // Checkout binds independently of the optional deferred measurement script.
-    document.addEventListener('analytics-ready', () => {
+    function startAnalytics() {
       const analytics = window.siteAnalytics.start({
         path: '/mail/', mode: 'detailed',
         metadata: {
           page_version: page.dataset.pageVersion,
-          edition: page.querySelector('[data-edition]').dataset.edition
+          edition: page.querySelector('[data-edition]')?.dataset.edition
         }
       });
       if (!analytics) return;
-      track = analytics.event;
+      track = (name, params) => {
+        try { analytics.event(name, params); } catch { /* Keep controls independent of analytics. */ }
+      };
       analytics.engagement('mail');
       analytics.actions('mail_action', {
         '#site-header [data-page="home"]': 'home', '#site-header [data-page="music"]': 'music',
         '#site-header [data-page="shop"]': 'shop', '#site-header [data-page="media"]': 'media',
         ...Object.fromEntries(['instagram', 'tiktok', 'facebook', 'youtube'].map(name =>
-          [`#site-footer a[aria-label="${name}"]`, name]))
+          [`#site-footer a[aria-label="${name}" i]`, name]))
       });
       page.querySelectorAll('[data-section]').forEach(section => {
         analytics.visible(section, () => track('mail_section_view', { section_id: section.dataset.section }));
@@ -57,6 +60,7 @@
         analytics.visible(slide, () => track('mail_item_view', { item_id: slide.dataset.item }), 350);
       });
       const hero = page.querySelector('.mail-hero-image');
+      if (!hero) return;
       function reportImage() {
         if (!hero.complete) return;
         hero.removeEventListener('load', reportImage);
@@ -66,7 +70,15 @@
       hero.addEventListener('load', reportImage);
       hero.addEventListener('error', reportImage);
       reportImage();
-    }, { once: true });
+    }
+
+    function connectAnalytics() {
+      if (!window.siteAnalytics?.start) return;
+      document.removeEventListener('analytics-ready', connectAnalytics);
+      try { startAnalytics(); } catch { /* Optional helper: checkout must still bind. */ }
+    }
+    document.addEventListener('analytics-ready', connectAnalytics);
+    connectAnalytics();
   }
 
   function showSlide(index) {
